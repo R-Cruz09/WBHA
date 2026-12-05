@@ -71,6 +71,20 @@
   .contact dd { margin: 0; }
 
   footer { padding: 2rem 0 3rem; font-size: .9rem; color: var(--soft); border-top: 1px solid var(--line); }
+  /* Pale Blue Dot footer link */
+  .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; flex-wrap: wrap; }
+  .pale-dot { display: inline-flex; align-items: center; gap: .6rem; color: var(--soft); text-decoration: none; }
+  .pale-dot:hover, .pale-dot:focus-visible { color: var(--ink); }
+  .pale-dot:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .dot { position: relative; display: inline-block; width: 1.6rem; height: 1.6rem; flex: none; }
+  .dot-plain, .dot-earth { position: absolute; top: 50%; left: 50%; border-radius: 50%; transform: translate(-50%, -50%);
+                           transition: opacity .35s ease, width .35s ease, height .35s ease; }
+  .dot-plain { width: .7rem; height: .7rem; background: #3b82f6; box-shadow: 0 0 6px rgba(59,130,246,.7); }
+  .dot-earth { width: .7rem; height: .7rem; opacity: 0; }
+  .pale-dot:hover .dot-plain, .pale-dot:focus-visible .dot-plain { opacity: 0; }
+  .pale-dot:hover .dot-earth, .pale-dot:focus-visible .dot-earth { opacity: 1; width: 1.6rem; height: 1.6rem; }
+  .pale-dot:hover .earth-spin, .pale-dot:focus-visible .earth-spin { animation: earth-rotate 2.4s linear infinite; }
+  @keyframes earth-rotate { from { transform: translateX(-200px); } to { transform: translateX(0); } }
 
 
   /* Reserved image space. Add an <img> inside any .photo and it fills the box. */
@@ -113,7 +127,7 @@
     .contact dl { grid-template-columns: 1fr; gap: 0; }
     .contact dd { margin-bottom: .75rem; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .site-header { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .site-header { transition: none; } .dot-plain, .dot-earth { transition: none; } .earth-spin { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -278,7 +292,54 @@
 </main>
 
 <footer>
-  <div class="wrap">&copy; 2026 White Buffalo Healing Arts</div>
+  <div class="wrap footer-row">
+    <span>&copy; 2026 White Buffalo Healing Arts</span>
+    <a class="pale-dot" href="https://anywhereworks.com/blue-dot" target="_blank" rel="noopener noreferrer">
+      You are here: The Pale Blue Dot
+      <span class="dot" aria-hidden="true">
+        <span class="dot-plain"></span>
+        <svg class="dot-earth" viewBox="0 0 100 100" focusable="false">
+          <defs>
+            <clipPath id="earth-clip"><circle cx="50" cy="50" r="48"/></clipPath>
+            <radialGradient id="earth-ocean" cx="38%" cy="35%" r="75%">
+              <stop offset="0" stop-color="#5aa2e6"/><stop offset=".6" stop-color="#2a63b4"/><stop offset="1" stop-color="#14336b"/>
+            </radialGradient>
+            <radialGradient id="earth-shade" cx="35%" cy="32%" r="80%">
+              <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+            </radialGradient>
+            <linearGradient id="earth-limb" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity="0"/>
+              <stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+            </linearGradient>
+            <!-- One full turn of the planet, 200 wide. The right edge lines up with the left, so it loops. -->
+            <g id="earth-land">
+              <path d="M0 6c40 4 80-4 100 0 40-4 70 4 100 0V0H0z" fill="#e9f1f6" opacity=".9"/>
+              <path d="M62 6c6-2 14 0 12 8-2 6-10 4-12-2z" fill="#dfe8e4"/>
+              <path d="M8 22C14 12 30 10 44 14c8 2 14 10 10 18-4 6-10 8-12 16-4-2-6-8-12-10C22 36 12 32 8 22z" fill="#5f9a4e"/>
+              <path d="M40 48c6 2 12 4 16 10 4 6 0 14-6 24-3 6-6 10-8 6-2-12-4-22-2-30z" fill="#6aa04c"/>
+              <path d="M94 20c6-6 18-6 24 0 2 6-6 10-14 10-6 0-10-4-10-10z" fill="#7aa956"/>
+              <path d="M96 36c8-4 22-4 28 2 4 8-2 16-4 24-2 8-10 14-14 10-6-6-8-16-12-24-2-6 0-10 2-12z" fill="#b9b36a"/>
+              <path d="M120 22c10-12 36-14 56-8 14 4 16 16 8 24-8 8-18 6-26 14-8 4-14-4-20-2-8 2-12-10-16-18z" fill="#7aa956"/>
+              <path d="M142 50c6 2 8 10 4 18-4-6-6-12-4-18z" fill="#6aa04c"/>
+              <path d="M164 66c8-4 20-2 24 6-2 8-12 10-20 8-6-4-6-10-4-14z" fill="#c9a86a"/>
+              <path d="M0 94c30-4 60 2 100-2 40 4 70-2 100 2v6H0z" fill="#e9f1f6"/>
+              <path d="M20 60c8-3 16 2 24 0M110 12c10 3 20 1 30 5M70 56c8-4 18 0 26-3M150 70c8-3 14 1 22-2" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+            </g>
+          </defs>
+          <g clip-path="url(#earth-clip)">
+            <rect width="100" height="100" fill="url(#earth-ocean)"/>
+            <g class="earth-spin">
+              <use href="#earth-land" x="0"/>
+              <use href="#earth-land" x="200"/>
+            </g>
+            <rect width="100" height="100" fill="url(#earth-limb)"/>
+            <rect width="100" height="100" fill="url(#earth-shade)"/>
+          </g>
+          <circle cx="50" cy="50" r="48" fill="none" stroke="#9cc8ff" stroke-opacity=".6" stroke-width="2"/>
+        </svg>
+      </span>
+    </a>
+  </div>
 </footer>
 
 <script>
@@ -289,7 +350,7 @@
   var track = document.querySelector('.carousel');
   var toggle = document.querySelector('.carousel-toggle');
   if (!track || !toggle) return;
-  var DELAY = 2700, timer = null, userPaused = false, visible = true, hovering = false;
+  var DELAY = 2600, timer = null, userPaused = false, visible = true, hovering = false;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { toggle.hidden = true; return; }
 
